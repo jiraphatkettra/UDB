@@ -1,0 +1,23 @@
+meta {
+  name: 11 - Mass Assignment แอบส่ง id (201 ตัด id)
+  type: http
+  seq: 11
+}
+
+post {
+  url: {{host}}/bookings
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "id": 1,
+    "room": "R401",
+    "bookedBy": "อนันต์ พัฒนากูล",
+    "date": "2026-12-18",
+    "startHour": 14,
+    "hours": 2,
+    "approved": true
+  }
+}

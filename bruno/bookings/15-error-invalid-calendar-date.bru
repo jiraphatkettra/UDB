@@ -1,0 +1,15 @@
+meta {
+  name: 15 - Error วันไม่มีจริง 2026-02-31 (400)
+  type: http
+  seq: 15
+}
+
+get {
+  url: {{host}}/bookings?date=2026-02-31
+  body: none
+  auth: none
+}
+
+params:query {
+  date: 2026-02-31
+}

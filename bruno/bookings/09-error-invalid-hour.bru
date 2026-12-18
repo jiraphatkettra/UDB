@@ -1,0 +1,21 @@
+meta {
+  name: 09 - Error startHour นอกช่วง (400)
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{host}}/bookings
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "room": "R301",
+    "bookedBy": "ทดสอบ จองห้อง",
+    "date": "2026-12-16",
+    "startHour": 20,
+    "hours": 2
+  }
+}

@@ -1,0 +1,16 @@
+meta {
+  name: 02 - กรอง room และ date (200)
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{host}}/bookings?room=R301&date=2026-12-10
+  body: none
+  auth: none
+}
+
+params:query {
+  room: R301
+  date: 2026-12-10
+}

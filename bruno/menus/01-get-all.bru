@@ -1,0 +1,16 @@
+meta {
+  name: 01 - ดูรายการทั้งหมด (200)
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{host}}/menus?page=1&limit=4
+  body: none
+  auth: none
+}
+
+params:query {
+  page: 1
+  limit: 4
+}

@@ -1,0 +1,15 @@
+meta {
+  name: 03 - ค้นหาจากชื่ออาหารและร้าน (200)
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{host}}/menus/search?q=เจ๊ฝน
+  body: none
+  auth: none
+}
+
+params:query {
+  q: เจ๊ฝน
+}

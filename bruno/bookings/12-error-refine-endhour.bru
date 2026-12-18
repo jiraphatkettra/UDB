@@ -1,0 +1,21 @@
+meta {
+  name: 12 - Error กฎ refine เกิน 20 นาฬิกา (400)
+  type: http
+  seq: 12
+}
+
+post {
+  url: {{host}}/bookings
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "room": "R301",
+    "bookedBy": "ทดสอบ เกินเวลา",
+    "date": "2026-12-16",
+    "startHour": 18,
+    "hours": 3
+  }
+}

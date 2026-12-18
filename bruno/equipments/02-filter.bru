@@ -1,0 +1,16 @@
+meta {
+  name: 02 - กรอง type และ status (200)
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{host}}/equipments?type=sensor&status=available
+  body: none
+  auth: none
+}
+
+params:query {
+  type: sensor
+  status: available
+}

@@ -1,0 +1,21 @@
+meta {
+  name: 05 - เพิ่มอุปกรณ์ใหม่ (201)
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{host}}/equipments
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "กล้อง GoPro Hero 12",
+    "type": "camera",
+    "status": "available",
+    "pricePerDay": 250,
+    "year": 2568
+  }
+}

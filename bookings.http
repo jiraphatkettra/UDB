@@ -1,0 +1,101 @@
+@host = http://localhost:3000/v1
+
+### 01 ดูรายการจองห้องประชุมทั้งหมดแบบแบ่งหน้า (คาดหวัง 200)
+GET {{host}}/bookings?page=1&limit=3
+
+### 02 กรองตามห้องและวันที่พร้อมกัน (คาดหวัง 200)
+GET {{host}}/bookings?room=R301&date=2026-12-10
+
+### 03 ค้นหาจากชื่อผู้จอง (คาดหวัง 200)
+GET {{host}}/bookings/search?q=กิตติภพ
+
+### 04 ดูรายละเอียดการจองรายตัว (คาดหวัง 200)
+GET {{host}}/bookings/1
+
+### 05 สร้างรายการจองห้องประชุมใหม่ (คาดหวัง 201)
+POST {{host}}/bookings
+Content-Type: application/json
+
+{
+  "room": "R302",
+  "bookedBy": "ศิริกัญญา วัฒนา",
+  "date": "2026-12-16",
+  "startHour": 10,
+  "hours": 2
+}
+
+### 06 แก้ไขเวลาเริ่มและจำนวนชั่วโมงของรายการจองรหัส 1 (คาดหวัง 200)
+PATCH {{host}}/bookings/1
+Content-Type: application/json
+
+{
+  "startHour": 10,
+  "hours": 3
+}
+
+### 07 ลบรายการจองรหัส 11 (คาดหวัง 204 และไม่มี Body)
+DELETE {{host}}/bookings/11
+
+### 08 ทดสอบป้องกัน Mass Assignment: แอบส่ง id และคีย์ส่วนเกินใน POST (คาดหวัง 201 และตัด id ทิ้ง)
+POST {{host}}/bookings
+Content-Type: application/json
+
+{
+  "id": 1,
+  "room": "R401",
+  "bookedBy": "อนันต์ พัฒนากูล",
+  "date": "2026-12-18",
+  "startHour": 14,
+  "hours": 2,
+  "approved": true
+}
+
+### 09 Error 1: ส่ง date ที่ไม่มีอยู่จริงในปฏิทิน 2026-02-31 (คาดหวัง 400 พร้อม errors)
+GET {{host}}/bookings?date=2026-02-31
+
+### 10 Error 2: ค้นหาด้วย q เป็นช่องว่าง (คาดหวัง 400 พร้อม errors)
+GET {{host}}/bookings/search?q=%20%20
+
+### 11 Error 3: สร้างการจองโดย startHour นอกช่วง 8-18 และห้องผิด enum (คาดหวัง 400 พร้อม errors)
+POST {{host}}/bookings
+Content-Type: application/json
+
+{
+  "room": "R999",
+  "bookedBy": "ทดสอบ จองห้อง",
+  "date": "2026-12-16",
+  "startHour": 20,
+  "hours": 2
+}
+
+### 12 Error 4: ผิดกฎ .refine() เวลาสิ้นสุด startHour + hours เกิน 20 นาฬิกา (คาดหวัง 400 พร้อม errors)
+POST {{host}}/bookings
+Content-Type: application/json
+
+{
+  "room": "R301",
+  "bookedBy": "ทดสอบ เกินเวลา",
+  "date": "2026-12-16",
+  "startHour": 18,
+  "hours": 3
+}
+
+### 13 Error 5: ส่ง PATCH ด้วย Body ว่าง {} (คาดหวัง 400 พร้อม errors)
+PATCH {{host}}/bookings/1
+Content-Type: application/json
+
+{}
+
+### 14 Error 6: ส่ง PATCH แอบส่ง id เข้ามา (คาดหวัง 400 พร้อม errors จาก .strict)
+PATCH {{host}}/bookings/1
+Content-Type: application/json
+
+{
+  "id": 99
+}
+
+### 15 Error 7: รหัส :id ไม่ใช่ตัวเลข ตรวจด้วย ParseIntPipe (คาดหวัง 400 มาตรฐาน NestJS)
+GET {{host}}/bookings/abc
+
+### 16 Error 8: ไม่พบรายการจองรหัส 99 (คาดหวัง 404)
+GET {{host}}/bookings/99

@@ -1,0 +1,16 @@
+meta {
+  name: 02b - กรอง category และ maxPrice (200)
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{host}}/menus?category=rice&maxPrice=55
+  body: none
+  auth: none
+}
+
+params:query {
+  category: rice
+  maxPrice: 55
+}

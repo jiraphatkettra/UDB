@@ -1,0 +1,15 @@
+meta {
+  name: 03 - ค้นหาจากชื่อผู้จอง (200)
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{host}}/bookings/search?q=กิตติภพ
+  body: none
+  auth: none
+}
+
+params:query {
+  q: กิตติภพ
+}

@@ -1,0 +1,101 @@
+@host = http://localhost:3000/v1
+
+### 01 ดูรายการอาหารทั้งหมดแบบแบ่งหน้า (คาดหวัง 200)
+GET {{host}}/menus?page=1&limit=4
+
+### 02 กรองตามหมวดหมู่และราคาสูงสุดพร้อมกัน (คาดหวัง 200)
+GET {{host}}/menus?category=rice&maxPrice=55
+
+### 03 ค้นหาจากชื่ออาหารและชื่อร้าน (คาดหวัง 200)
+GET {{host}}/menus/search?q=เจ๊ฝน
+
+### 04 ดูรายละเอียดเมนูรายตัว (คาดหวัง 200)
+GET {{host}}/menus/1
+
+### 05 เพิ่มเมนูอาหารใหม่ (คาดหวัง 201)
+POST {{host}}/menus
+Content-Type: application/json
+
+{
+  "name": "ข้าวหมูกรอบคั่วพริกเกลือ",
+  "shop": "ร้านป้าแดงตามสั่ง",
+  "category": "rice",
+  "price": 60,
+  "spicyLevel": 3
+}
+
+### 06 แก้ไขราคาและระดับความเผ็ดของเมนูรหัส 1 (คาดหวัง 200)
+PATCH {{host}}/menus/1
+Content-Type: application/json
+
+{
+  "price": 60,
+  "spicyLevel": 5
+}
+
+### 07 ลบเมนูรหัส 11 (คาดหวัง 204 และไม่มี Body)
+DELETE {{host}}/menus/11
+
+### 08 ทดสอบป้องกัน Mass Assignment: แอบส่ง id และคีย์ส่วนเกินใน POST (คาดหวัง 201 และตัด id ทิ้ง)
+POST {{host}}/menus
+Content-Type: application/json
+
+{
+  "id": 1,
+  "name": "น้ำเปล่าแช่เย็น",
+  "shop": "ร้านพี่นกชากาแฟ",
+  "category": "drink",
+  "price": 10,
+  "spicyLevel": 0,
+  "discount": 50
+}
+
+### 09 Error 1: ส่ง maxPrice ติดลบ (คาดหวัง 400 พร้อม errors)
+GET {{host}}/menus?maxPrice=-10
+
+### 10 Error 2: ค้นหาด้วย q ว่างเปล่า (คาดหวัง 400 พร้อม errors)
+GET {{host}}/menus/search?q=
+
+### 11 Error 3: เพิ่มเมนูด้วย category และ price ผิดขอบเขต (คาดหวัง 400 พร้อม errors)
+POST {{host}}/menus
+Content-Type: application/json
+
+{
+  "name": "ส้มตำปูปลาร้า",
+  "shop": "ร้านส้มตำแซ่บ",
+  "category": "salad",
+  "price": 5,
+  "spicyLevel": 10
+}
+
+### 12 Error 4: ผิดกฎ .refine() เครื่องดื่มหรือของหวานแต่ spicyLevel ไม่เป็น 0 (คาดหวัง 400 พร้อม errors)
+POST {{host}}/menus
+Content-Type: application/json
+
+{
+  "name": "ชาเขียวปั่นเผ็ด",
+  "shop": "ร้านพี่นกชากาแฟ",
+  "category": "drink",
+  "price": 40,
+  "spicyLevel": 3
+}
+
+### 13 Error 5: ส่ง PATCH ด้วย Body ว่าง {} (คาดหวัง 400 พร้อม errors)
+PATCH {{host}}/menus/1
+Content-Type: application/json
+
+{}
+
+### 14 Error 6: ส่ง PATCH แอบส่ง id เข้ามา (คาดหวัง 400 พร้อม errors จาก .strict)
+PATCH {{host}}/menus/1
+Content-Type: application/json
+
+{
+  "id": 99
+}
+
+### 15 Error 7: รหัส :id ไม่ใช่ตัวเลข ตรวจด้วย ParseIntPipe (คาดหวัง 400 มาตรฐาน NestJS)
+GET {{host}}/menus/abc
+
+### 16 Error 8: ไม่พบเมนูรหัส 99 (คาดหวัง 404)
+GET {{host}}/menus/99

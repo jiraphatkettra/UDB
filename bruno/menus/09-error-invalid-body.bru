@@ -1,0 +1,21 @@
+meta {
+  name: 09 - Error สร้างข้อมูลผิด (400)
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{host}}/menus
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "ส้มตำปูปลาร้า",
+    "shop": "ร้านส้มตำแซ่บ",
+    "category": "salad",
+    "price": 50,
+    "spicyLevel": 10
+  }
+}

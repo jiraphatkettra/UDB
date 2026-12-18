@@ -1,0 +1,21 @@
+meta {
+  name: 12 - Error กฎ refine drink ห้ามเผ็ด (400)
+  type: http
+  seq: 12
+}
+
+post {
+  url: {{host}}/menus
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "ชาเขียวปั่นเผ็ด",
+    "shop": "ร้านพี่นกชากาแฟ",
+    "category": "drink",
+    "price": 40,
+    "spicyLevel": 3
+  }
+}

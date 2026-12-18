@@ -1,0 +1,23 @@
+meta {
+  name: 11 - Mass Assignment แอบส่ง id (201 ตัด id)
+  type: http
+  seq: 11
+}
+
+post {
+  url: {{host}}/equipments
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "id": 1,
+    "name": "ไมโครโฟน Rode VideoMic",
+    "type": "sensor",
+    "status": "available",
+    "pricePerDay": 120,
+    "year": 2568,
+    "isAdmin": true
+  }
+}

@@ -1,0 +1,21 @@
+meta {
+  name: 09 - Error สร้างข้อมูลผิด (400)
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{host}}/equipments
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "กล้องทดสอบ",
+    "type": "camera",
+    "status": "unknown",
+    "pricePerDay": 9999,
+    "year": 2568
+  }
+}

@@ -1,0 +1,15 @@
+meta {
+  name: 08 - Error maxPrice ติดลบ (400)
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{host}}/menus?maxPrice=-10
+  body: none
+  auth: none
+}
+
+params:query {
+  maxPrice: -10
+}

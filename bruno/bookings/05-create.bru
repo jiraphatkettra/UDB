@@ -1,0 +1,21 @@
+meta {
+  name: 05 - สร้างการจองใหม่ (201)
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{host}}/bookings
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "room": "R302",
+    "bookedBy": "ศิริกัญญา วัฒนา",
+    "date": "2026-12-16",
+    "startHour": 10,
+    "hours": 2
+  }
+}

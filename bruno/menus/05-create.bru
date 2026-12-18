@@ -1,0 +1,21 @@
+meta {
+  name: 05 - เพิ่มเมนูใหม่ (201)
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{host}}/menus
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "ข้าวหมูกรอบคั่วพริกเกลือ",
+    "shop": "ร้านป้าแดงตามสั่ง",
+    "category": "rice",
+    "price": 60,
+    "spicyLevel": 3
+  }
+}

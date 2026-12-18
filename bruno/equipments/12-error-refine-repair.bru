@@ -1,0 +1,21 @@
+meta {
+  name: 12 - Error กฎ refine repair ห้ามคิดราคา (400)
+  type: http
+  seq: 12
+}
+
+post {
+  url: {{host}}/equipments
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "กล้องส่งซ่อม",
+    "type": "camera",
+    "status": "repair",
+    "pricePerDay": 200,
+    "year": 2568
+  }
+}

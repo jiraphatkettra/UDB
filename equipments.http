@@ -1,0 +1,101 @@
+@host = http://localhost:3000/v1
+
+### 01 ดูรายการอุปกรณ์ทั้งหมดแบบแบ่งหน้า (คาดหวัง 200)
+GET {{host}}/equipments?page=1&limit=3
+
+### 02 กรองตาม type และ status พร้อมกัน (คาดหวัง 200)
+GET {{host}}/equipments?type=sensor&status=available
+
+### 03 ค้นหาอุปกรณ์จากชื่อ ไม่แยกตัวพิมพ์ใหญ่เล็ก (คาดหวัง 200)
+GET {{host}}/equipments/search?q=macbook
+
+### 04 ดูรายละเอียดอุปกรณ์รายตัว (คาดหวัง 200)
+GET {{host}}/equipments/1
+
+### 05 เพิ่มอุปกรณ์ใหม่ (คาดหวัง 201)
+POST {{host}}/equipments
+Content-Type: application/json
+
+{
+  "name": "กล้อง GoPro Hero 12",
+  "type": "camera",
+  "status": "available",
+  "pricePerDay": 250,
+  "year": 2568
+}
+
+### 06 แก้ไขสถานะและราคาอุปกรณ์รหัส 1 (คาดหวัง 200)
+PATCH {{host}}/equipments/1
+Content-Type: application/json
+
+{
+  "status": "borrowed",
+  "pricePerDay": 380
+}
+
+### 07 ลบอุปกรณ์รหัส 11 (คาดหวัง 204 และไม่มี Body)
+DELETE {{host}}/equipments/11
+
+### 08 ทดสอบป้องกัน Mass Assignment: แอบส่ง id และคีย์ส่วนเกินใน POST (คาดหวัง 201 และตัด id ทิ้ง)
+POST {{host}}/equipments
+Content-Type: application/json
+
+{
+  "id": 1,
+  "name": "ไมโครโฟน Rode VideoMic",
+  "type": "sensor",
+  "status": "available",
+  "pricePerDay": 120,
+  "year": 2568,
+  "isAdmin": true
+}
+
+### 09 Error 1: ส่ง type ที่ไม่อยู่ใน enum (คาดหวัง 400 พร้อม errors)
+GET {{host}}/equipments?type=printer
+
+### 10 Error 2: ค้นหาโดยไม่ส่งคำค้น q หรือเป็นช่องว่าง (คาดหวัง 400 พร้อม errors)
+GET {{host}}/equipments/search?q=%20%20
+
+### 11 Error 3: สร้างอุปกรณ์ด้วยข้อมูลผิดขอบเขต (คาดหวัง 400 พร้อม errors)
+POST {{host}}/equipments
+Content-Type: application/json
+
+{
+  "name": "",
+  "type": "camera",
+  "status": "available",
+  "pricePerDay": 9999,
+  "year": 2500
+}
+
+### 12 Error 4: ผิดกฎ .refine() ตั้งราคาเช่าให้เครื่องที่ status เป็น repair (คาดหวัง 400 พร้อม errors)
+POST {{host}}/equipments
+Content-Type: application/json
+
+{
+  "name": "กล้องส่งซ่อม",
+  "type": "camera",
+  "status": "repair",
+  "pricePerDay": 200,
+  "year": 2568
+}
+
+### 13 Error 5: ส่ง PATCH ด้วย Body ว่าง {} (คาดหวัง 400 พร้อม errors)
+PATCH {{host}}/equipments/1
+Content-Type: application/json
+
+{}
+
+### 14 Error 6: ส่ง PATCH แอบแก้ id ด้วยคีย์ส่วนเกิน (คาดหวัง 400 พร้อม errors จาก .strict)
+PATCH {{host}}/equipments/1
+Content-Type: application/json
+
+{
+  "id": 99
+}
+
+### 15 Error 7: รหัส :id ไม่ใช่ตัวเลข ตรวจด้วย ParseIntPipe (คาดหวัง 400 มาตรฐาน NestJS)
+GET {{host}}/equipments/abc
+
+### 16 Error 8: ไม่พบอุปกรณ์รหัส 99 (คาดหวัง 404)
+GET {{host}}/equipments/99

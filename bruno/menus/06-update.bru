@@ -1,0 +1,18 @@
+meta {
+  name: 06 - แก้ไขบางส่วน (200)
+  type: http
+  seq: 6
+}
+
+patch {
+  url: {{host}}/menus/1
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "price": 60,
+    "spicyLevel": 5
+  }
+}

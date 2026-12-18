@@ -1,0 +1,15 @@
+meta {
+  name: 08 - Error type ไม่ถูกต้อง (400)
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{host}}/equipments?type=printer
+  body: none
+  auth: none
+}
+
+params:query {
+  type: printer
+}

@@ -1,0 +1,16 @@
+meta {
+  name: 02 - กรอง shop และ maxPrice (200)
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{host}}/menus?shop=ร้านป้าแดงตามสั่ง&maxPrice=55
+  body: none
+  auth: none
+}
+
+params:query {
+  shop: ร้านป้าแดงตามสั่ง
+  maxPrice: 55
+}

@@ -1,0 +1,23 @@
+meta {
+  name: 11 - Mass Assignment แอบส่ง id (201 ตัด id)
+  type: http
+  seq: 11
+}
+
+post {
+  url: {{host}}/menus
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "id": 1,
+    "name": "น้ำเปล่าแช่เย็น",
+    "shop": "ร้านพี่นกชากาแฟ",
+    "category": "drink",
+    "price": 10,
+    "spicyLevel": 0,
+    "discount": 50
+  }
+}
